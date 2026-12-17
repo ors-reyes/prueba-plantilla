@@ -1,0 +1,114 @@
+/* ===== 1. VARIABLES (tema claro por defecto) ===== */
+:root {
+  /* Colores */
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f5;
+  --color-text: #18181b;
+  --color-text-muted: #71717a;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-border: #e4e4e7;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+  --space-6: 6rem;
+
+  /* Otros */
+  --radius: 0.5rem;
+  --container-width: 1100px;
+  --transition: 0.25s ease;
+
+  /* Fuentes (vienen de layout.js) */
+  --font-body: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+/* ===== 2. TEMA OSCURO ===== */
+[data-theme="dark"] {
+  --color-bg: #0f0f12;
+  --color-surface: #1a1a20;
+  --color-text: #f4f4f5;
+  --color-text-muted: #a1a1aa;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-border: #2e2e36;
+}
+
+/* ===== 3. RESET BÁSICO ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  transition: background-color var(--transition), color var(--transition);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ===== 4. UTILIDADES GLOBALES ===== */
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+main {
+  flex: 1; /* empuja el footer al fondo si hay poco contenido */
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 600;
+  transition: background-color var(--transition);
+}
+
+.btn:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-bg);
+}
